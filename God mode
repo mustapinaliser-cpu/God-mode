@@ -1,0 +1,23 @@
+
+local Players = game:GetService("Players")
+
+local function makeImmortal(character)
+	local humanoid = character:WaitForChild("Humanoid")
+
+	humanoid.MaxHealth = 1000000000
+	humanoid.Health = humanoid.MaxHealth
+
+	humanoid.HealthChanged:Connect(function()
+		if humanoid.Health < humanoid.MaxHealth then
+			humanoid.Health = humanoid.MaxHealth
+		end
+	end)
+end
+
+Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(makeImmortal)
+
+	if player.Character then
+		makeImmortal(player.Character)
+	end
+end)
